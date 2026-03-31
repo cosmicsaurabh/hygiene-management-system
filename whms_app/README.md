@@ -19,7 +19,7 @@ A Flutter mobile app for washroom hygiene management. Supervisors assign cleanin
 - **Offline Queue** — submissions queue locally when offline, auto-sync when back online
 
 ### AI Verification (Claude API)
-- Compares reference photo against completion photo using **Claude claude-sonnet-4-5** with vision
+- Compares reference photo against completion photo using **claude-sonnet-4-5** with vision
 - Multi-turn tool calling: `get_location_standards` + `log_compliance_record`
 - Returns structured verdict: pass/fail/needs_review with match score, confidence, observations, discrepancies
 - Real-time tool call log (terminal-style debug view)
@@ -54,7 +54,7 @@ A Flutter mobile app for washroom hygiene management. Supervisors assign cleanin
 | Camera | `image_picker` |
 | Image compression | `image` package |
 | Voice/STT | `speech_to_text` |
-| Secure storage | `flutter_secure_storage` |
+| Env config | `flutter_dotenv` |
 | Navigation | GoRouter |
 | Connectivity | `connectivity_plus` |
 
@@ -133,9 +133,9 @@ flutter run
 ### API Key (Optional)
 The app works without a Claude API key using realistic mock data. To enable real AI verification:
 
-1. Open the app → tap the gear icon (Settings)
-2. Enter your Anthropic API key (`sk-ant-...`)
-3. Save — completions will now use Claude claude-sonnet-4-5 for real photo comparison
+1. Create a `.env` file in the `whms_app/` directory
+2. Add your Anthropic API key: `ANTHROPIC_API_KEY=sk-ant-...`
+3. Restart the app — completions will now use claude-sonnet-4-5 for real photo comparison
 
 ---
 
